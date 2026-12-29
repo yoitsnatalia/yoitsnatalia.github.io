@@ -156,12 +156,8 @@
   addEventListener("resize", follow);
   follow();
 
-  /* ---------- initials menu, with light and dark ---------- */
-  const mine = $("#mine"), menu = $("#menu"), dark = $("#dark"), root = document.documentElement;
-  const flip = (on) => { menu.hidden = !on; mine.setAttribute("aria-expanded", on); };
-  mine.addEventListener("click", () => flip(menu.hidden));
-  addEventListener("pointerdown", (e) => { if (!menu.hidden && !menu.contains(e.target) && !mine.contains(e.target)) flip(false); });
-  addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) { flip(false); mine.focus(); } });
+  /* ---------- light and dark ---------- */
+  const dark = $("#dark"), root = document.documentElement;
   const theme = (on) => {
     root.dataset.theme = on ? "dark" : "light";
     dark.setAttribute("aria-checked", on);
