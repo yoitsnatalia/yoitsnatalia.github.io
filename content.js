@@ -29,7 +29,7 @@ const ABOUT = {
     Speaking: "English & Spanish",
   },
   // shown beside Resume, from images/tools
-  icons: [["Claude Code", "claude-code.svg"], ["OpenAI Codex", "openai.svg"], ["VS Code", "vs-code.svg"], ["Unreal Engine", "unreal.svg"]],
+  icons: [["Claude Code", "claude.svg"], ["OpenAI Codex", "openai.svg"], ["VS Code", "vs-code.svg"], ["Unreal Engine", "unreal.svg"]],
   fun: "I went to a Spanish dual immersion school from 1st to 8th grade, then to Orange County School of the Arts for high school as a vocalist and ballroom dancer.",
 };
 
