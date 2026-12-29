@@ -26,7 +26,7 @@ const ABOUT = {
     Tools: "Claude Code, Codex, Unreal Engine 5, Git/GitHub, PostgreSQL, Supabase, REST APIs, Figma",
     Frameworks: "React, React Native, Node.js, Express, Tailwind CSS",
     Interests: "Tech, Music, Travel, Yoga",
-    Speaking: "English & Spanish",
+    Speaks: "English & Spanish",
   },
   // shown beside Resume, from images/tools
   icons: [["Claude Code", "claude.svg"], ["OpenAI Codex", "openai.svg"], ["VS Code", "vs-code.svg"], ["Unreal Engine", "unreal.svg"]],
