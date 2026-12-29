@@ -5,7 +5,7 @@ const LINKS = {
   github: "https://github.com/yoitsnatalia",
   email: "natalial@stanford.edu",
   instagram: "https://www.instagram.com/natalialinn/",
-  resume: "https://drive.google.com/file/d/1uYDAN9r7sdRg-fsi5cmEoV56pbsvHqCu/view?usp=sharing",
+  resume: "https://drive.google.com/file/d/1wWHV_Dye6nWVWBONsoFJ1U2qHfvcGF3n/view?usp=sharing",
 };
 
 // The section that peeks up under the butterflies
