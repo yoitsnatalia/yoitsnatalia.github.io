@@ -12,13 +12,14 @@
   const media = (file, alt, focus, fit, poster) => (/\.(mp4|mov|webm)$/i.test(file)
     ? `<video src="images/${file}" aria-label="${safe(alt || "")}"${poster ? ` poster="images/${poster}"` : ""} autoplay muted loop playsinline controls></video>`
     : `<img src="images/${file}" alt="${safe(alt || "")}" style="object-position:${focus || "50% 50%"}"${fit ? ` class="${fit}"` : ""}>`);
-  const visual = (p) => (p.slides ? `<div class="photo slides" role="group" aria-label="Posters">${reel(p.slides, "poster")}</div>` : p.phones ? `<div class="phones">${p.phones.map(([f, alt, name]) => `<figure><img src="images/${f}" alt="${safe(alt)}"><figcaption>${safe(name)}</figcaption></figure>`).join("")}</div>` : `<div class="photo">${media(p.image, p.alt, p.focus, p.fit, p.poster)}${p.labels ? `<div class="labels">${p.labels.map((l) => `<span>${safe(l)}</span>`).join("")}</div>` : ""}</div>`);
+  const visual = (p) => (p.slides ? `<div class="photo slides" role="group" aria-label="Photos"${p.shape ? ` style="--shape:${p.shape}"` : ""}>${reel(p.slides, "photo")}</div>` : p.phones ? `<div class="phones">${p.phones.map(([f, alt, name]) => `<figure><img src="images/${f}" alt="${safe(alt)}"><figcaption>${safe(name)}</figcaption></figure>`).join("")}</div>` : `<div class="photo"${p.shape ? ` style="--shape:${p.shape}"` : ""}>${media(p.image, p.alt, p.focus, p.fit, p.poster)}${p.labels ? `<div class="labels">${p.labels.map((l) => `<span>${safe(l)}</span>`).join("")}</div>` : ""}</div>`);
   const thumb = (p) => (p.thumb ? `<img class="gem" src="images/${p.thumb}" alt="">` : p.poster ? `<img src="images/${p.poster}" alt="">` : /\.(mp4|mov|webm)$/i.test(p.image) ? `<video src="images/${p.image}" muted playsinline preload="metadata"></video>` : `<img src="images/${p.image}" alt="" style="object-position:${p.focus || "50% 50%"}">`);
 
   const fun = (t) => (t ? `<div class="fun"><p><b>Fun fact</b>${rich(t)}</p></div>` : "");
   const quote = (q) => (q ? `<figure class="quote"><blockquote>${rich(q.text)}</blockquote><figcaption>${safe(q.by)}${q.link ? out(...q.link) : ""}</figcaption></figure>` : "");
-  const reel = (list, name) => `<div class="reel" tabindex="0">${list.map((p) => media(p.image, p.alt, p.focus)).join("")}</div>
-    <div class="bar"><button type="button" class="turn back" aria-label="Previous ${name}">${icon('<path d="m14.500 6-6 6 6 6"/>')}</button><span class="dots">${list.map(() => "<i></i>").join("")}</span><button type="button" class="turn" aria-label="Next ${name}">${icon('<path d="m9.500 6 6 6-6 6"/>')}</button></div>`;
+  const rail = (list) => `<div class="reel" tabindex="0">${list.map((p) => media(p.image, p.alt, p.focus)).join("")}</div>`;
+  const bar = (list, name) => `<div class="bar"><button type="button" class="turn back" aria-label="Previous ${name}">${icon('<path d="m14.500 6-6 6 6 6"/>')}</button><span class="dots">${list.map(() => "<i></i>").join("")}</span><button type="button" class="turn" aria-label="Next ${name}">${icon('<path d="m9.500 6 6 6-6 6"/>')}</button></div>`;
+  const reel = (list, name) => rail(list) + bar(list, name);
   const album = (list) => (list ? `<div class="print album" role="group" aria-label="Photos">${reel(list, "photo")}</div>` : "");
   const folder = (p) => `<span class="folder" style="--c:${p.color}"><svg viewBox="0 0 100 78" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12Q0 3 9 3H34Q39 3 42 7L46 12H91Q100 12 100 21V69Q100 78 91 78H9Q0 78 0 69Z"/></svg><i class="sheet a"></i><i class="sheet b"></i><span class="peek">${thumb(p)}</span><span class="flap"></span></span>`;
 
@@ -47,11 +48,24 @@
     <div class="words"><h3>${safe(e.title)}</h3><p class="lead">${rich(e.lead)}</p>${facts(e.facts)}${paras(e.text)}${e.info ? `<p class="info">${icon('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.800h.01"/>')}<span>${safe(e.info)}</span></p>` : ""}${e.links ? `<p class="gos">${Object.entries(e.links).map(([n, u]) => out(n, u)).join("")}</p>` : ""}${fun(e.fun)}</div>
     <div class="show"><div class="board">${media(e.image, e.alt, e.focus)}</div>${e.corner ? `<div class="print corner">${media(e.corner.image, e.corner.alt)}</div>` : ""}${e.credit ? `<p class="credit">${safe(e.credit)}</p>` : ""}<div class="under">${album(e.album)}${(e.prints || []).map((p) => `<div class="print${p.wide ? " wide" : ""}">${media(p.image, p.alt, p.focus)}</div>`).join("")}<div class="note">${e.note ? `<h4>${safe(e.note.title)}</h4><p>${rich(e.note.text)}</p>` : ""}${e.album ? quote(e.quote) : ""}</div></div>${e.album ? "" : quote(e.quote)}</div></article>`).join(""));
 
+  // Every carousel turns by itself, and by hand. It waits while someone is using it or can't see it.
+  const EVERY = 4500, calm = matchMedia("(prefers-reduced-motion: reduce)");
   function turns(a) {
     const track = $(".reel", a), dots = [...a.querySelectorAll(".dots i")], at = () => Math.round(track.scrollLeft / track.clientWidth);
     const show = () => dots.forEach((d, i) => d.classList.toggle("on", i === at()));
-    a.querySelectorAll(".turn").forEach((b) => b.addEventListener("click", () => track.scrollTo({ left: ((at() + (b.classList.contains("back") ? -1 : 1) + dots.length) % dots.length) * track.clientWidth })));
+    const turn = (by) => track.scrollTo({ left: ((at() + by + dots.length) % dots.length) * track.clientWidth });
+    let last = performance.now(), seen = false;
+    const touched = () => { last = performance.now(); };
+    a.querySelectorAll(".turn").forEach((b) => b.addEventListener("click", () => { touched(); turn(b.classList.contains("back") ? -1 : 1); }));
+    for (const e of ["pointerdown", "pointermove", "touchmove", "wheel", "keydown"]) a.addEventListener(e, touched, { passive: true });
     track.addEventListener("scroll", show, { passive: true });
+    new IntersectionObserver((e) => { seen = e.at(-1).isIntersecting; touched(); }, { threshold: 0.4 }).observe(track);
+    const clock = setInterval(() => {
+      if (!a.isConnected) return clearInterval(clock);
+      const covered = $("#sheet").open && !$("#sheet").contains(a);
+      if (!seen || covered || document.hidden || calm.matches || a.matches(":hover") || a.querySelector(":focus-visible")) return touched();
+      if (performance.now() - last >= EVERY) { touched(); turn(1); }
+    }, 250);
     dots[0].classList.add("on");
   }
   document.querySelectorAll(".album").forEach(turns);
@@ -87,10 +101,15 @@
   $("#leadership").insertAdjacentHTML("beforeend", `<div class="cards">${LEADERSHIP.map((l) => `<button type="button" class="glass card"><span class="pic">${media(l.image, l.alt, l.focus)}</span><span class="cap"><b>${safe(l.name)}</b><span>${safe(l.role)}</span></span><span class="round">${ARROW}</span></button>`).join("")}</div>`);
   document.querySelectorAll(".card").forEach((c, i) => { const l = LEADERSHIP[i]; c.addEventListener("click", () => open({ ...l, position: l.role, role: "Leadership" })); });
 
+  /* ---------- graduation ---------- */
+  $("#graduation").innerHTML = `<div class="frame">${rail(GRADUATION)}</div>${bar(GRADUATION, "photo")}`;
+  turns($("#graduation"));
+
   /* ---------- glass sheet ---------- */
   const sheet = $("#sheet");
   function open(s, first = 0) {
     sheet.style.setProperty("--c", s.color);
+    sheet.classList.toggle("full", !!s.position); // leadership fills the screen
     sheet.innerHTML = `<div class="top"><button type="button" class="round" aria-label="Close" autofocus>${icon('<path d="M6 6l12 12M18 6 6 18"/>')}</button><div><b>${safe(s.name)}</b><span>${safe(s.role)}</span></div></div>
       <div class="in"><div class="words" aria-live="polite"></div>${s.steps ? `<div class="strip" role="group" aria-label="${s.steps[0].title ? "Steps" : "Photos"}">${s.steps.map((p) => `<button type="button"><span class="thumb">${thumb(p)}</span><span class="label">${safe(p.name)}</span></button>`).join("")}</div>` : ""}<div class="panel"></div></div>`;
     // Each step can bring its own words. If it doesn't, only the picture changes.

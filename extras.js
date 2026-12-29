@@ -8,7 +8,7 @@
     ["#calnetix .print + .print", 0.9, 0.02, 20, 0.1], ["#calnetix .board", 0.99, 0.32, 23, 0.7],
     ["#run-the-future .board", 0.06, 1.0, 21, 0.4], ["#run-the-future h3", 0.66, 0.1, 18, 0.9], ["#run-the-future .board", 0.8, 0.0, 24, 0.2],
     ["#projects .strip button:nth-child(3) .folder", 0.86, 0.1, 20, 0.7], ["#projects .strip button:nth-child(1) .folder", 0.1, 0.98, 17, 0.3], ["#projects .panel", 0.95, 0.16, 24, 0.6],
-    ["#leadership .card:last-child", 0.93, 0.02, 24, 0.3], ["#leadership .card:first-child", 0.36, 0.99, 19, 0.8], ["#leadership h2", 0.12, 0.35, 21, 0.6],
+    ["#graduation .frame", 0.06, 0.01, 26, 0.7], ["#graduation .frame", 0.985, 0.8, 22, 0.2], ["#leadership .card:last-child", 0.93, 0.02, 24, 0.3], ["#leadership .card:first-child", 0.36, 0.99, 19, 0.8], ["#leadership h2", 0.12, 0.35, 21, 0.6],
   ];
   const COLORS = [[242, 88, 143], [255, 148, 102], [243, 185, 77], [95, 124, 240], [166, 121, 232]];
 

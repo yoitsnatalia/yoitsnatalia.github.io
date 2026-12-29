@@ -136,9 +136,33 @@ const PROJECTS = [
     more: ["Tilemaps, character and NPC movement, day/night cycles, inventory, and save/load systems.", "Built by following a 25-episode Godot series by Rapid Vectors."],
     links: { Play: "https://yoitsnatalia.itch.io/croptails", Tutorial: "https://youtu.be/it0lsREGdmc" },
   },
+  {
+    name: "Attention Span", color: "#f5a3a0", image: "attention-span.mp4", poster: "attention-span.webp", shape: "9 / 8", alt: "The Mona Lisa projected onto a red frame outdoors at dusk, with bright game footage flashing over it as people watch",
+    title: "Keeping the viewer engaged",
+    lead: "An art installation about how short-form content is shrinking our attention spans.",
+    facts: { Tools: "TouchDesigner, MediaPipe, projection mapping", Class: "ARTSTUDI 114, World Building: Sound, Video, Space", Team: "Natalia Linn, Daniel Rashes", Timeline: "May 2026" },
+    more: [
+      "This installation is a commentary on how short-form content is shortening our attention spans. People joke that one day humans won’t be able to focus on a task without fast, flashy visuals like Subway Surfers.",
+      "In TouchDesigner, we use **MediaPipe** to track the viewer’s eyes and assess whether they are watching. If they are, we overlay a Subway Surfers clip on the Mona Lisa to “keep the viewer engaged.” Otherwise, the Mona Lisa is still.",
+      "The piece juxtaposes how entertainment has evolved over time and is meant to provoke an unsettling feeling.",
+    ],
+  },
 ];
 
 const LEADERSHIP = [
+  {
+    name: "Monarch", role: "Band Leader, Lead Vocalist", when: "October 2025 – Present", color: "#f8c39a",
+    image: "monarch-fence.webp", alt: "Five members of Monarch in front of a tall black fence, with a green bass and a sticker-covered guitar", focus: "50% 62%",
+    title: "Leading a Pop‑Rock Band",
+    text: ["I started a band called Monarch and led us through **25+ gigs**, managing bookings, finances, rehearsals, and social media."],
+    links: { Instagram: "https://www.instagram.com/monarchonstage/" },
+    shape: "6 / 5",
+    slides: [
+      { image: "monarch-fence.webp", alt: "Five members of Monarch in front of a tall black fence, with a green bass and a sticker-covered guitar", focus: "50% 72%" },
+      { image: "monarch-show.webp", alt: "Monarch playing to a packed room under pink and purple lights" },
+      { image: "monarch-setlist.webp", alt: "Two handwritten Monarch setlists decorated with a smiley face, a star, and a guitar" },
+    ],
+  },
   {
     name: "Stanford Concert Network", role: "Student Band Coordinator", when: "September 2026 – Present", color: "#a9d8ea",
     image: "battle.webp", alt: "Hand-drawn Battle of the Bands poster: a guitarist on a blue horse defeats a knight", focus: "50% 0%", fit: "contain",
@@ -151,15 +175,10 @@ const LEADERSHIP = [
     ],
     links: { Instagram: "https://www.instagram.com/stanford.concert.network/" },
   },
-  {
-    name: "Monarch", role: "Band Leader, Lead Vocalist", when: "October 2025 – Present", color: "#f8c39a",
-    image: "monarch-fence.webp", alt: "Five members of Monarch in front of a tall black fence, with a green bass and a sticker-covered guitar", focus: "50% 62%",
-    title: "Leading a Pop-Rock Band",
-    text: ["I started a band called Monarch and led us through **25+ gigs**, managing bookings, finances, rehearsals, and social media."],
-    links: { Instagram: "https://www.instagram.com/monarchonstage/" },
-    steps: [
-      { name: "Portrait", image: "monarch-fence.webp", alt: "Five members of Monarch in front of a tall black fence, with a green bass and a sticker-covered guitar", focus: "50% 60%" },
-      { name: "Live", image: "monarch-show.webp", alt: "Monarch playing to a packed room under pink and purple lights" },
-    ],
-  },
+];
+
+// The big framed carousel at the very end
+const GRADUATION = [
+  { image: "grad-quad.webp", alt: "Friends in white with red Stanford stoles posing on the steps in front of Memorial Church", focus: "40% 50%" },
+  { image: "grad-statues.webp", alt: "Friends in white with red Stanford stoles laughing and climbing on statues in the Main Quad", focus: "50% 82%" },
 ];
