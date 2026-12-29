@@ -40,7 +40,7 @@
   $("#me").innerHTML = `<div class="portrait glass"><img src="images/${ME.image}" alt="${safe(ME.alt)}" width="549" height="525"></div><h1>${safe(ME.name)}</h1><p>${safe(ME.line)}</p>`;
 
   /* ---------- about ---------- */
-  $("#about").innerHTML = `<div class="split"><div class="words"><h2>About me</h2><h3>${safe(ABOUT.title)}</h3><p class="gos">${ABOUT.jumps.map((j) => `<a class="go" href="#${j.to}"${j.project >= 0 ? ` data-project="${j.project}"` : ""}>${safe(j.name)}${icon('<path d="M12 5v14M6 13l6 6 6-6"/>')}</a>`).join("")}</p><p class="place">${icon('<path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.400"/>')}${safe(ABOUT.place)}</p>${facts(ABOUT.facts)}<p class="gos">${out("Resume", LINKS.resume)}</p></div>
+  $("#about").innerHTML = `<div class="split"><div class="words"><h2>About</h2><h3>${safe(ABOUT.title)}</h3><p class="gos">${ABOUT.jumps.map((j) => `<a class="go" href="#${j.to}"${j.project >= 0 ? ` data-project="${j.project}"` : ""}>${safe(j.name)}${icon('<path d="M12 5v14M6 13l6 6 6-6"/>')}</a>`).join("")}</p><p class="place">${icon('<path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.400"/>')}${safe(ABOUT.place)}</p>${facts(ABOUT.facts)}<div class="kit"><p class="gos">${out("Resume", LINKS.resume)}</p><ul aria-label="Tools I use">${ABOUT.icons.map(([n, f]) => `<li title="${safe(n)}"><img src="images/tools/${f}" alt="${safe(n)}" class="${f.split(".")[0]}"></li>`).join("")}</ul></div></div>
     <div class="friends">${visual(ABOUT)}${fun(ABOUT.fun)}</div></div>`;
 
   /* ---------- experience ---------- */
