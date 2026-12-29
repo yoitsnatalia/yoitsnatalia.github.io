@@ -102,7 +102,7 @@
   document.querySelectorAll(".card").forEach((c, i) => { const l = LEADERSHIP[i]; c.addEventListener("click", () => open({ ...l, position: l.role, role: "Leadership" })); });
 
   /* ---------- graduation ---------- */
-  $("#graduation").innerHTML = `<div class="frame">${rail(GRADUATION)}</div>${bar(GRADUATION, "photo")}`;
+  $("#graduation").innerHTML = `<p class="thanks">${safe(THANKS)}</p><div class="frame">${rail(GRADUATION)}</div>${bar(GRADUATION, "photo")}`;
   turns($("#graduation"));
 
   /* ---------- glass sheet ---------- */

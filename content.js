@@ -143,8 +143,8 @@ const PROJECTS = [
     facts: { Tools: "TouchDesigner, MediaPipe, projection mapping", Class: "ARTSTUDI 114, World Building: Sound, Video, Space", Team: "Natalia Linn, Daniel Rashes", Timeline: "May 2026" },
     more: [
       "This installation is a commentary on how short-form content is shortening our attention spans. People joke that one day humans won’t be able to focus on a task without fast, flashy visuals like Subway Surfers.",
-      "In TouchDesigner, we use **MediaPipe** to track the viewer’s eyes and assess whether they are watching. If they are, we overlay a Subway Surfers clip on the Mona Lisa to “keep the viewer engaged.” Otherwise, the Mona Lisa is still.",
-      "The piece juxtaposes how entertainment has evolved over time and is meant to provoke an unsettling feeling.",
+      "In **TouchDesigner**, we use **MediaPipe** to track the viewer’s eyes and assess whether they are watching. If they are, we overlay a Subway Surfers clip on the Mona Lisa to “keep the viewer engaged.” Otherwise, the Mona Lisa is still.",
+      "The piece juxtaposes how entertainment has evolved over time and is meant to provoke a comedic and unsettling feeling.",
     ],
   },
 ];
@@ -152,7 +152,7 @@ const PROJECTS = [
 const LEADERSHIP = [
   {
     name: "Monarch", role: "Band Leader, Lead Vocalist", when: "October 2025 – Present", color: "#f8c39a",
-    image: "monarch-fence.webp", alt: "Five members of Monarch in front of a tall black fence, with a green bass and a sticker-covered guitar", focus: "50% 62%",
+    image: "monarch-fence.webp", alt: "Five members of Monarch in front of a tall black fence, with a green bass and a sticker-covered guitar", focus: "50% 55%",
     title: "Leading a Pop‑Rock Band",
     text: ["I started a band called Monarch and led us through **25+ gigs**, managing bookings, finances, rehearsals, and social media."],
     links: { Instagram: "https://www.instagram.com/monarchonstage/" },
@@ -178,6 +178,7 @@ const LEADERSHIP = [
 ];
 
 // The big framed carousel at the very end
+const THANKS = "Thank you to the best college friend group ever <3";
 const GRADUATION = [
   { image: "grad-quad.webp", alt: "Friends in white with red Stanford stoles posing on the steps in front of Memorial Church", focus: "40% 50%" },
   { image: "grad-statues.webp", alt: "Friends in white with red Stanford stoles laughing and climbing on statues in the Main Quad", focus: "50% 82%" },
