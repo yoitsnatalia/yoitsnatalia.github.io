@@ -109,7 +109,6 @@
   const sheet = $("#sheet");
   function open(s, first = 0) {
     sheet.style.setProperty("--c", s.color);
-    sheet.classList.toggle("full", !!s.position); // leadership fills the screen
     sheet.innerHTML = `<div class="top"><button type="button" class="round" aria-label="Close" autofocus>${icon('<path d="M6 6l12 12M18 6 6 18"/>')}</button><div><b>${safe(s.name)}</b><span>${safe(s.role)}</span></div></div>
       <div class="in"><div class="words" aria-live="polite"></div>${s.steps ? `<div class="strip" role="group" aria-label="${s.steps[0].title ? "Steps" : "Photos"}">${s.steps.map((p) => `<button type="button"><span class="thumb">${thumb(p)}</span><span class="label">${safe(p.name)}</span></button>`).join("")}</div>` : ""}<div class="panel"></div></div>`;
     // Each step can bring its own words. If it doesn't, only the picture changes.

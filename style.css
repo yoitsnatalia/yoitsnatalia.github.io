@@ -161,7 +161,6 @@ article { position: relative; scroll-margin-top: 110px; }
 .slides .reel { border-radius: 23px; }
 .panel { grid-template-columns: minmax(0, 1fr); }
 .in .panel .slides img { height: auto; max-height: none; aspect-ratio: var(--shape, 3 / 4); border-radius: 0; }
-.full .panel .slides { width: calc(min(900px, 100dvh - 290px) * (var(--shape, 3 / 4)) + 24px); }
 .slides .bar { margin: 8px 2px -4px; color: var(--ink); }
 .slides .turn { width: 44px; height: 36px; }
 .slides .turn:hover { background: rgb(128 128 140 / 0.2); }
@@ -251,11 +250,6 @@ button:hover > .folder { transform: translateY(-4px); }
 .card .round { right: 22px; bottom: 22px; }
 #leadership { padding-bottom: clamp(20px, 4vh, 50px) !important; scroll-margin-top: 0; }
 
-/* Opened leadership cards do too */
-dialog.full { width: calc(100vw - 32px); height: calc(100dvh - 32px); max-width: none; }
-.full .in { min-height: calc(100% - 70px); padding-inline: clamp(8px, 3vw, 56px); }
-.full .in h3 { font-size: clamp(30px, 3.800vw, 62px); }
-.full .in p { font-size: clamp(17px, 1.350vw, 21px); }
 
 /* Graduation: a big framed picture */
 #graduation { padding-top: clamp(60px, 10vh, 110px); padding-bottom: clamp(100px, 16vh, 170px); }
@@ -318,7 +312,6 @@ dialog.full { width: calc(100vw - 32px); height: calc(100dvh - 32px); max-width:
   #float.on { transform: none; }
   .cards { gap: 16px; height: auto; }
   .card { height: clamp(300px, 52svh, 420px); }
-  .full .in { min-height: 0; padding-inline: 0; }
   #graduation { padding-inline: 14px; }
   #about dl div { grid-template-columns: 7.500em 1fr; }
   .under { flex-wrap: wrap; }
