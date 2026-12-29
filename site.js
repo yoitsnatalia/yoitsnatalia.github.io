@@ -4,7 +4,8 @@
   const safe = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
   const rich = (s) => safe(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
   const paras = (list = []) => list.map((t) => `<p>${rich(t)}</p>`).join("");
-  const facts = (f) => `<dl>${Object.entries(f).map(([k, v]) => `<div><dt>${safe(k)}</dt><dd>${rich(v)}</dd></div>`).join("")}</dl>`;
+  const TROPHY = '<svg class="trophy" viewBox="0 0 24 24" aria-hidden="true"><path class="ear" d="M6.500 5H3.200c0 4 1.500 6.300 4.500 6.800M17.500 5h3.300c0 4-1.500 6.300-4.500 6.800"/><path d="M6 2.800h12v5.700c0 4-2.500 6.700-6 6.700S6 12.500 6 8.500Z"/><path d="M10.700 14.500h2.600v3.500h-2.600Z"/><path d="M7.300 18h9.400v3.200H7.300Z"/><path class="shine" d="M8.800 5.300v3.400c0 1.300.4 2.400 1 3.200"/></svg>';
+  const facts = (f) => `<dl>${Object.entries(f).map(([k, v]) => `<div><dt>${safe(k)}</dt><dd>${rich(v)}${k === "Award" ? TROPHY : ""}</dd></div>`).join("")}</dl>`;
   const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
   const ARROW = icon('<path d="M7 17 17 7M8 7h9v9"/>');
   const out = (name, url) => `<a class="go" href="${safe(url)}" target="_blank" rel="noopener">${safe(name)}${ARROW}</a>`;

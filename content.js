@@ -23,8 +23,8 @@ const ABOUT = {
     School: "Stanford University | Class of 2027",
     Degree: "B.S. Computer Science",
     Languages: "Python, C++, TypeScript, JavaScript, C, SQL, MATLAB",
-    Frameworks: "React, React Native, Node.js, Express, Tailwind CSS",
     Tools: "Claude Code, Codex, Unreal Engine 5, Git/GitHub, PostgreSQL, Supabase, REST APIs, Figma",
+    Frameworks: "React, React Native, Node.js, Express, Tailwind CSS",
     Interests: "Tech, Music, Travel, Yoga",
     Speaking: "English & Spanish",
   },
@@ -85,7 +85,6 @@ const PROJECTS = [
     title: "Unearth your next move",
     lead: "Hidden Gems is a map-based app for finding and sharing special spots with friends. Recommendations unlock only when you physically visit them.",
     facts: { "My role": "Developer and designer", Award: "Best Pitch Award", Tools: "React Native, TypeScript, Expo, Supabase, Figma, Claude Code", Team: "Jacob B., Natalia L., Kenny R., Esha T.", Context: "Stanford CS 147, September – December 2026" },
-    button: "See the case study",
     extra: { name: "Watch the video", step: "Concept" }, // opens the case study at the step with this name
     links: { "Project site": "https://web.stanford.edu/class/cs147/projects/DesignforOfflineExperiences/HiddenGems/" },
     steps: [
