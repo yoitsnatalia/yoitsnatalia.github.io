@@ -257,7 +257,7 @@ button:hover > .folder { transform: translateY(-4px); }
 .kit ul { display: flex; align-items: center; gap: 16px; margin: 0; padding: 0; list-style: none; }
 .kit li { display: grid; }
 .kit img { width: 24px; height: 24px; object-fit: contain; }
-[data-theme="dark"] .kit .unreal { filter: invert(1); }
+[data-theme="dark"] .kit :is(.unreal, .openai) { filter: invert(1); }
 
 /* Graduation: a big framed picture, sized so the note, the photo and the arrows fit on one screen */
 #graduation { padding-top: clamp(60px, 10vh, 110px); padding-bottom: 44px; }
