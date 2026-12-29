@@ -251,13 +251,13 @@ button:hover > .folder { transform: translateY(-4px); }
 #leadership { padding-bottom: clamp(20px, 4vh, 50px) !important; scroll-margin-top: 0; }
 
 
-/* Graduation: a big framed picture */
-#graduation { padding-top: clamp(60px, 10vh, 110px); padding-bottom: clamp(100px, 16vh, 170px); }
-.thanks { margin: 0 auto 28px; text-align: center; text-wrap: balance; font-size: clamp(20px, 1.900vw, 28px); font-weight: 500; }
-.frame { width: min(100%, (100svh - 300px) * 1.9 + 100px); margin-inline: auto; padding: clamp(10px, 2.600vw, 38px); border: clamp(8px, 1.100vw, 16px) solid #33291f; background: #fbfaf7 url(images/paper.png) 0 0 / 256px; background-blend-mode: multiply; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.18), inset 0 6px 16px rgb(0 0 0 / 0.16), 0 0 0 1px #1f1812, 0 40px 60px -24px rgb(40 35 30 / 0.5); }
-.frame .reel { box-shadow: 0 0 0 1px rgb(0 0 0 / 0.14); }
+/* Graduation: a carved gold frame, sized so the note, the photo and the arrows fit on one screen */
+#graduation { padding-top: clamp(60px, 10vh, 110px); padding-bottom: 44px; }
+.thanks { margin: 0 auto 22px; text-align: center; text-wrap: balance; font-size: clamp(20px, 1.900vw, 28px); font-weight: 500; }
+.frame { --b: clamp(22px, 3.400vw, 46px); --mat: clamp(8px, 1.500vw, 20px); width: min(100%, max(340px, (100svh - 280px - 2 * var(--b) - 2 * var(--mat)) * 1.9 + 2 * var(--b) + 2 * var(--mat))); margin-inline: auto; padding: var(--mat); border: var(--b) solid #a87630; border-image: url(images/frame.webp) 160 / var(--b) round; background: #f7f1e3 url(images/paper.png) 0 0 / 256px padding-box; background-blend-mode: multiply; box-shadow: 0 2px 4px rgb(40 28 12 / 0.4), 0 26px 40px -16px rgb(40 28 12 / 0.55); }
+.frame .reel { box-shadow: 0 0 0 1px #b48a45, 0 0 0 3px #fbf7ec, 0 0 0 4px rgb(90 65 30 / 0.35); }
 .frame img { aspect-ratio: 1.9; height: auto; object-fit: cover; }
-#graduation .bar { width: min(260px, 70%); margin: 20px auto 0; color: var(--ink); }
+#graduation .bar { width: min(260px, 70%); margin: 14px auto 0; color: var(--ink); }
 #graduation .turn { width: 44px; height: 40px; }
 #graduation .turn:hover { background: rgb(128 128 140 / 0.2); }
 #graduation .dots .on { background: var(--ink); }
@@ -312,7 +312,7 @@ button:hover > .folder { transform: translateY(-4px); }
   #float.on { transform: none; }
   .cards { gap: 16px; height: auto; }
   .card { height: clamp(300px, 52svh, 420px); }
-  #graduation { padding-inline: 14px; }
+  #graduation { padding-inline: 14px; padding-bottom: 100px; }
   #about dl div { grid-template-columns: 7.500em 1fr; }
   .under { flex-wrap: wrap; }
   .note { flex: 1 0 100%; max-width: none; }
