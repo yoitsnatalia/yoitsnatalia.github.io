@@ -4,8 +4,8 @@ const LINKS = {
   linkedin: "https://www.linkedin.com/in/natalia-linn/",
   github: "https://github.com/yoitsnatalia",
   email: "natalial@stanford.edu",
-  instagram: "", // add your full Instagram link here
-  resume: "https://docs.google.com/document/d/1Meq_4VxMpyibEi2lLOOC8ceLKuCm2Ywi/edit?usp=sharing&ouid=112917581178349290789&rtpof=true&sd=true",
+  instagram: "https://www.instagram.com/natalialinn/",
+  resume: "https://drive.google.com/file/d/1uYDAN9r7sdRg-fsi5cmEoV56pbsvHqCu/view?usp=sharing",
 };
 
 // The section that peeks up under the butterflies
